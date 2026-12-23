@@ -14,6 +14,17 @@ from routes.google_auth_routes import router as google_auth_router
 logger = AppLogger.get_logger(__name__)
 
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    logger.info("Application startup: loading configurations")
+    ConfigRegisterer.register_configs(env)
+
+    app.state.agent_graph = InboxAgent(checkpointer=MemorySaver()).build_graph()
+
+    logger.info("Application startup complete")
+    yield
+    logger.info("Application shutdown")
+
 
 app = FastAPI(title="Inbox Agent", lifespan=lifespan)
 app.include_router(invoke_router)
