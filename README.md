@@ -36,14 +36,3 @@ It uses LangGraph and Groq to understand natural-language requests, read inbox m
 \- A Groq API key\
 \- A Google Cloud OAuth client\
 \- Gmail and Google Calendar APIs enabled in Google Cloud\
-\
-\## Installation\
-\
-\`\`\`bash\
-git clone https\://github.com/omjaiswal45/MailCalendarAgent.git\
-cd MailCalendarAgent\
-\
-python -m venv .venv\
-source .venv/bin/activate\
-\
-pip install -r requirements.txt
